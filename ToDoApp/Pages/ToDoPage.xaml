@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoApp.Pages.ToDoPage"
+             Title="ToDo"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Todo List -->
+        <CollectionView
+            x:Name="TodoList"
+            Grid.Row="0"
+            Margin="16,16,16,0"
+            SelectionMode="Single"
+            SelectionChanged="OnItemSelected">
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No tasks yet. Tap + to add one!"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Margin="0,40"
+                    TextColor="#AAAAAA"
+                    FontSize="16"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        Margin="0,0,0,10"
+                        BackgroundColor="White"
+                        StrokeThickness="1"
+                        Stroke="#E0E0E0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8"/>
+                        </Border.StrokeShape>
+                        <Grid
+                            Padding="12,8"
+                            ColumnDefinitions="*,44,44">
+
+                            <!-- Title -->
+                            <Label
+                                Grid.Column="0"
+                                Text="{Binding item_name}"
+                                VerticalOptions="Center"
+                                FontSize="15"
+                                TextColor="#333333"/>
+
+                            <!-- Delete Button -->
+                            <Button
+                                Grid.Column="1"
+                                Text="🗑"
+                                BackgroundColor="Transparent"
+                                TextColor="#CC4444"
+                                FontSize="18"
+                                HeightRequest="40"
+                                WidthRequest="40"
+                                Padding="0"
+                                Clicked="OnDeleteClicked"
+                                CommandParameter="{Binding .}"/>
+
+                            <!-- Complete Button -->
+                            <Button
+                                Grid.Column="2"
+                                Text="✓"
+                                BackgroundColor="Transparent"
+                                TextColor="#4CA853"
+                                FontSize="18"
+                                HeightRequest="40"
+                                WidthRequest="40"
+                                Padding="0"
+                                Clicked="OnCompleteClicked"
+                                CommandParameter="{Binding .}"/>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- FAB (+) Button -->
+        <Button
+            Grid.Row="0"
+            Text="+"
+            Clicked="OnAddClicked"
+            BackgroundColor="#7C6FCD"
+            TextColor="White"
+            CornerRadius="28"
+            HeightRequest="56"
+            WidthRequest="56"
+            FontSize="28"
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            Margin="0,0,16,16"/>
+
+    </Grid>
+
+</ContentPage>

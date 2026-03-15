@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoApp.Pages.EditToDoPage"
+             Title="Edit"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="20">
+
+        <!-- Title Entry -->
+        <Border
+            Grid.Row="0"
+            Margin="0,0,0,12"
+            BackgroundColor="White"
+            StrokeThickness="1"
+            Stroke="#CCCCCC">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8"/>
+            </Border.StrokeShape>
+            <Entry
+                x:Name="TitleEntry"
+                Placeholder="Title"
+                TextColor="Black"
+                Margin="12,0"
+                BackgroundColor="Transparent"/>
+        </Border>
+
+
+        <!-- Details Editor -->
+        <Border
+            Grid.Row="1"
+            Grid.RowSpan="2"
+            Margin="0,0,0,8"
+            BackgroundColor="White"
+            StrokeThickness="1"
+            Stroke="#CCCCCC">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8"/>
+            </Border.StrokeShape>
+            <Editor
+                x:Name="DetailsEditor"
+                Placeholder="Details"
+                TextColor="Black"
+                Margin="8"
+                BackgroundColor="Transparent"
+                VerticalOptions="FillAndExpand"/>
+        </Border>
+
+
+        <!-- Action Buttons -->
+        <VerticalStackLayout Grid.Row="3" Spacing="10" Margin="0,16,0,0">
+
+            <!-- Update -->
+            <Button
+                Text="Update"
+                Clicked="OnUpdateClicked"
+                BackgroundColor="#7C6FCD"
+                TextColor="White"
+                CornerRadius="8"
+                HeightRequest="48"
+                FontAttributes="Bold"/>
+
+            <!-- Complete -->
+            <Button
+                Text="Complete"
+                Clicked="OnCompleteClicked"
+                BackgroundColor="#A8D5A2"
+                TextColor="White"
+                CornerRadius="8"
+                HeightRequest="48"
+                FontAttributes="Bold"/>
+
+            <!-- Delete -->
+            <Button
+                Text="Delete"
+                Clicked="OnDeleteClicked"
+                BackgroundColor="#F4A7B9"
+                TextColor="White"
+                CornerRadius="8"
+                HeightRequest="48"
+                FontAttributes="Bold"/>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
